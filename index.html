@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pink Bloom | ورود وهدايا</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- الهيدر والقائمة العلوية -->
+    <header>
+        <div class="logo">
+            <h1>Pink Bloom</h1>
+            <span>Flowers • Gifts • Happiness</span>
+        </div>
+        <nav>
+            <a href="#home">الرئيسية</a>
+            <a href="#flowers">بوكيهات الورد</a>
+            <a href="#gifts">الهدايا</a>
+            <a href="#contact">تواصل معنا</a>
+        </nav>
+        <button class="cart-btn" onclick="toggleCart()">
+            🛒 السلة (<span id="cart-count">0</span>)
+        </button>
+    </header>
+
+    <!-- الواجهة الرئيسية (Hero Section) -->
+    <section id="home" class="hero">
+        <h2>انشر السعادة مع كل باقة ورد</h2>
+        <p>تشكيلة مميزة من الورود الطبيعية والهدايا الفاخرة لجميع مناسباتك</p>
+        <a href="#flowers" class="btn">تسوق الآن</a>
+    </section>
+
+    <!-- قسم بوكيهات الورد -->
+    <section id="flowers" class="products-section">
+        <h2>🌸 بوكيهات الورد</h2>
+        <div class="products-grid">
+            <div class="card">
+                <img src="https://unsplash.com" alt="بوكيه ورد وردي">
+                <h3>بوكيه السعادة الوردي</h3>
+                <p class="price">450 ج.م</p>
+                <button onclick="addToCart('بوكيه السعادة الوردي', 450)">أضف للسلة</button>
+            </div>
+            <div class="card">
+                <img src="https://unsplash.com" alt="بوكيه جوري أحمر">
+                <h3>بوكيه جوري كلاسيك</h3>
+                <p class="price">550 ج.م</p>
+                <button onclick="addToCart('بوكيه جوري كلاسيك', 550)">أضف للسلة</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الهدايا -->
+    <section id="gifts" class="products-section">
+        <h2>🎁 قسم الهدايا</h2>
+        <div class="products-grid">
+            <div class="card">
+                <img src="https://unsplash.com" alt="بوكس شوكولاتة">
+                <h3>بوكس شوكولاتة وورد</h3>
+                <p class="price">600 ج.م</p>
+                <button onclick="addToCart('بوكس شوكولاتة وورد', 600)">أضف للسلة</button>
+            </div>
+            <div class="card">
+                <img src="https://unsplash.com" alt="هدية عطر وشموع">
+                <h3>طقم شموع معطرة</h3>
+                <p class="price">350 ج.م</p>
+                <button onclick="addToCart('طقم شموع معطرة', 350)">أضف للسلة</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- نافذة سلة المشتريات (Modal) -->
+    <div id="cart-modal" class="cart-modal">
+        <div class="cart-content">
+            <span class="close" onclick="toggleCart()">&times;</span>
+            <h3>سلة المشتريات 🛒</h3>
+            <ul id="cart-items"></ul>
+            <p class="total">الإجمالي: <span id="cart-total">0</span> ج.م</p>
+            <button class="checkout-btn" onclick="checkout()">إتمام الطلب</button>
+        </div>
+    </div>
+
+    <!-- قسم تواصل معنا -->
+    <section id="contact" class="contact-section">
+        <h2>💌 تواصل معنا</h2>
+        <form onsubmit="sendMessage(event)">
+            <input type="text" placeholder="الاسم بالكامل" required>
+            <input type="email" placeholder="البريد الإلكتروني" required>
+            <textarea rows="4" placeholder="رسالتك أو تفاصيل طلبك الخاص..." required></textarea>
+            <button type="submit" class="btn">إرسال الرسالة</button>
+        </form>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
